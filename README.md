@@ -1,4 +1,9 @@
-# Horarios Psicología UBA → JSON
+# PsicoAvance · horarios y app
+
+La app (PWA) está publicada en `docs/` (GitHub Pages): `https://luzzitomas9-svg.github.io/horarios-psico/`.
+Se genera desde el código de la app (`npm run build`, carpeta `dist/`). `agenda-supabase.sql` crea la base de la agenda compartida.
+
+## Horarios Psicología UBA → JSON
 
 Baja los horarios públicos de cursada de `academica.psi.uba.ar` (Ope154 / Ver154),
 y si cambió algo que importa (día, hora, aula, docente, observaciones, comisiones; no vacantes)
