@@ -88,12 +88,12 @@ export default function App() {
             ))}
           </nav>
           <div className="pie">
-            <button onClick={() => setDatos(true)}><Icono n="ajustes" size={18} />Mis datos · exportar</button>
+            <button onClick={() => setDatos(true)}><Icono n="ajustes" size={18} />{est.cuenta.usuario ? `Mis datos · ${est.cuenta.email}` : 'Ingresar · Mis datos'}</button>
           </div>
         </aside>
         <header className="barra-movil">
           <div className="logo">Psico<b>Avance</b></div>
-          <button onClick={() => setDatos(true)} aria-label="Mis datos"><Icono n="ajustes" size={20} /></button>
+          <button onClick={() => setDatos(true)} aria-label="Mis datos" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{!est.cuenta.usuario && <span style={{ fontSize: '.85rem', fontWeight: 600 }}>Ingresar</span>}<Icono n="ajustes" size={20} /></button>
         </header>
         <main className="principal">
           {avisoIngreso && <div className="aviso info" style={{ marginBottom: 14 }}><Icono n="info" /><span className="espacio">{avisoIngreso}</span><button className="btn chico" onClick={() => setAvisoIngreso(null)}>OK</button></div>}
