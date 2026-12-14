@@ -1,0 +1,53 @@
+name: Actualizar horarios
+
+on:
+  schedule:
+    # Todos los días a las 7:00 (hora Argentina). Una sola corrida, con pausa entre pedidos.
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      solo_probar:
+        description: "Solo probar si el sitio responde (no publica)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: horarios
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scraper/requirements.txt
+      - name: Tests del parser
+        run: python -m pytest -q scraper/tests
+      - name: ¿Responde academica.psi.uba.ar?
+        run: |
+          curl -sS -o /dev/null -w "HTTP %{http_code} en %{time_total}s\n" --max-time 30 \
+            -A "AppPsico-horarios/0.1 (consultas de baja frecuencia)" \
+            http://academica.psi.uba.ar/Psi/Ope154_.php
+      - name: Bajar horarios
+        if: ${{ !inputs.solo_probar }}
+        working-directory: scraper
+        run: python scraper.py --pausa 2 --salida ../nuevo.json
+      - name: Publicar versión nueva si cambió algo
+        if: ${{ !inputs.solo_probar }}
+        run: |
+          python scraper/publicar.py nuevo.json docs/horarios.json
+          if git diff --quiet -- docs/horarios.json && [ -z "$(git ls-files --others -- docs/horarios.json)" ]; then
+            echo "Sin cambios relevantes."; exit 0
+          fi
+          git config user.name "horarios-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/horarios.json
+          git commit -m "Horarios: versión $(python -c 'import json;print(json.load(open("docs/horarios.json"))["version"])')"
+          git push
