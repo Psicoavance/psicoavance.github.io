@@ -514,6 +514,12 @@ export async function pedirCodigo(email: string) {
   await nube.enviarCodigo(email, Capacitor.isNativePlatform());
 }
 
+export async function entrarConGoogle() {
+  const nube = await import('./nube/cuenta');
+  const { Capacitor } = await import('@capacitor/core');
+  await nube.ingresarConGoogle(Capacitor.isNativePlatform());
+}
+
 /** Completa el ingreso cuando se abre el link del correo (en la web o en la app). Devuelve un mensaje para mostrar. */
 export async function ingresarConLinkDelCorreo(url: string): Promise<string | null> {
   const nube = await import('./nube/cuenta');

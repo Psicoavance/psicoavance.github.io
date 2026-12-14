@@ -50,7 +50,10 @@ export default function App() {
     if (!Capacitor.isNativePlatform()) return;
     let quitar: (() => void) | undefined;
     void import('@capacitor/app').then(async ({ App: Nativa }) => {
-      const h = await Nativa.addListener('appUrlOpen', async ({ url }) => { const m = await ingresarConLinkDelCorreo(url); if (m) setAvisoIngreso(m); });
+      const h = await Nativa.addListener('appUrlOpen', async ({ url }) => {
+        void import('@capacitor/browser').then(({ Browser }) => Browser.close()).catch(() => {});
+        const m = await ingresarConLinkDelCorreo(url); if (m) setAvisoIngreso(m);
+      });
       quitar = () => void h.remove();
       const inicio = await Nativa.getLaunchUrl();
       if (inicio?.url) { const m = await ingresarConLinkDelCorreo(inicio.url); if (m) setAvisoIngreso(m); }

@@ -296,3 +296,5 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .86rem; font-va
 .grupo-fila { border: 1px solid var(--linea); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
 textarea.entrada { border: 1px solid var(--linea); border-radius: 8px; padding: 8px; font: inherit; font-size: 16px; resize: vertical; }
 .grilla > .panel + .panel { margin-top: 0; }
+.btn-google { background: #fff; border-color: #dadce0; color: #3c4043; font-weight: 600; gap: 10px; padding: 9px 16px; }
+.btn-google svg { width: 18px; height: 18px; }

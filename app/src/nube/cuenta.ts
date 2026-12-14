@@ -34,6 +34,20 @@ export async function enviarCodigo(email: string, nativa = false): Promise<void>
   if (error) throw traducir(error);
 }
 
+/** Ingreso con Google: en la web se va a Google y vuelve; en la app se abre en el navegador del sistema (Google no permite el WebView). */
+export async function ingresarConGoogle(nativa = false): Promise<void> {
+  const sb = await getCliente();
+  const { data, error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: nativa ? URL_APP : URL_WEB, skipBrowserRedirect: nativa, queryParams: { prompt: 'select_account' } },
+  });
+  if (error) throw traducir(error);
+  if (nativa && data.url) {
+    const { Browser } = await import('@capacitor/browser');
+    await Browser.open({ url: data.url });
+  }
+}
+
 /** Lee lo que trae el link del correo (#access_token=…&refresh_token=… o #error=…). */
 export function datosDelLink(url: string): { access_token: string; refresh_token: string } | { error: string } | null {
   const i = url.indexOf('#');
