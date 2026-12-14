@@ -8,6 +8,9 @@ import {
 } from '../../state';
 import { BotonConfirmar, haceCuanto, Icono } from '../comun';
 
+/** Dirección pública de la app: el link de invitación abre ahí (en la PC o en el celular, aunque no tengan el APK). */
+const URL_WEB = 'https://luzzitomas9-svg.github.io/horarios-psico/';
+
 const DIAS_SEMANA = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -253,7 +256,7 @@ export function GruposDialog({ onCerrar, codigoInicial }: { onCerrar: () => void
   const compartir = async (id: string) => {
     const g = est.agenda.grupos.find((x) => x.id === id)!;
     const cod = codigoDeGrupo(id);
-    const link = location.protocol.startsWith('http') ? `${location.origin}${location.pathname}#unirse=${cod.split(':')[1]}` : '';
+    const link = `${URL_WEB}#unirse=${cod.split(':')[1]}`;
     const texto = `Sumate a la agenda “${g.nombre}” en PsicoAvance${link ? `: ${link}` : ''}\nSi no se abre, pegá este código en Calendario › Agendas compartidas:\n${cod}`;
     try {
       if (navigator.share) { await navigator.share({ title: `Agenda ${g.nombre}`, text: texto }); setMsg({ ok: true, t: 'Listo, compartido.' }); return; }
