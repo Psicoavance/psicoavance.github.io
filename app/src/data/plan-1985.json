@@ -1,0 +1,1722 @@
+{
+ "id": "psi-lic-1985",
+ "nombre": "Licenciatura en Psicología – Plan 1985",
+ "facultad": "Facultad de Psicología, UBA",
+ "fuentes": [
+  {
+   "nombre": "Plan de Estudios 1985 (imagen con flechas de correlatividad)",
+   "url": "https://edipsicouba.net.ar/wp-content/uploads/2022/03/Plan-de-Estudios-PNG.png"
+  },
+  {
+   "nombre": "Código UBA – Libro XIV, Título 3 (Licenciatura en Psicología)",
+   "url": "https://codigo.rec.uba.ar/libro-xiv-facultad-de-psicologia-titulo-3-licenciatura-en-psicologia/"
+  },
+  {
+   "nombre": "Guía estudiantil (EDI Psico UBA)",
+   "url": "https://edipsicouba.net.ar/info-util/guia-estudiantil/"
+  },
+  {
+   "nombre": "Preguntas frecuentes – Facultad de Psicología",
+   "url": "https://www.psi.uba.ar/psicologia/preguntas_frecuentes.pdf"
+  }
+ ],
+ "grupos": {
+  "@CBC": {
+   "nombre": "CBC completo",
+   "ids": [
+    "cbc-ipc",
+    "cbc-ice",
+    "cbc-psi",
+    "cbc-bio",
+    "cbc-sem",
+    "cbc-mat"
+   ]
+  }
+ },
+ "ciclos": {
+  "CBC": {
+   "nombre": "Ciclo Básico Común"
+  },
+  "CFG": {
+   "nombre": "Ciclo de Formación General"
+  },
+  "CFP": {
+   "nombre": "Ciclo de Formación Profesional",
+   "requisitosIngreso": [
+    {
+     "id": "ppb",
+     "cond": "final"
+    },
+    {
+     "id": "freud",
+     "cond": "final"
+    }
+   ],
+   "notaIngreso": "Para cursar el Ciclo Profesional rigen los finales de Procesos Psicológicos Básicos y Psicoanálisis: Freud, no el Requisito Idioma (guía estudiantil; Res. CD 1225/06)."
+  }
+ },
+ "areas": {
+  "clinica": "Clínica",
+  "educacional": "Educacional",
+  "justicia": "Justicia",
+  "social": "Social-Comunitaria",
+  "trabajo": "Trabajo",
+  "investigacion": "Investigación"
+ },
+ "materias": [
+  {
+   "id": "cbc-ipc",
+   "nombre": "Introducción al Pensamiento Científico",
+   "abrev": "Pensamiento Científico",
+   "ciclo": "CBC",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "fuente": "Código UBA (CBC: 6 materias, 448 hs)"
+  },
+  {
+   "id": "cbc-ice",
+   "nombre": "Introducción al Conocimiento de la Sociedad y el Estado",
+   "abrev": "Sociedad y Estado",
+   "ciclo": "CBC",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "fuente": "Código UBA (CBC: 6 materias, 448 hs)"
+  },
+  {
+   "id": "cbc-psi",
+   "nombre": "Psicología (CBC)",
+   "abrev": "Psicología (CBC)",
+   "ciclo": "CBC",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "fuente": "Código UBA (CBC: 6 materias, 448 hs)"
+  },
+  {
+   "id": "cbc-bio",
+   "nombre": "Biología",
+   "abrev": "Biología",
+   "ciclo": "CBC",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "fuente": "Código UBA (CBC: 6 materias, 448 hs)"
+  },
+  {
+   "id": "cbc-sem",
+   "nombre": "Semiología",
+   "abrev": "Semiología",
+   "ciclo": "CBC",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "fuente": "Código UBA (CBC: 6 materias, 448 hs)"
+  },
+  {
+   "id": "cbc-mat",
+   "nombre": "Matemática",
+   "abrev": "Matemática",
+   "ciclo": "CBC",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "fuente": "Código UBA (CBC: 6 materias, 448 hs)"
+  },
+  {
+   "id": "ppb",
+   "nombre": "Procesos Psicológicos Básicos",
+   "abrev": "Procesos Psic. Básicos",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "est",
+   "nombre": "Estadística",
+   "abrev": "Estadística",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "soc",
+   "nombre": "Psicología Social",
+   "abrev": "Psicología Social",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "apr",
+   "nombre": "Psicología del Aprendizaje",
+   "abrev": "Psic. del Aprendizaje",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "freud",
+   "nombre": "Psicoanálisis: Freud",
+   "abrev": "Psicoanálisis: Freud",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": true,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "alias": [
+    "psicoanalisis freud"
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "neuro",
+   "nombre": "Neurofisiología",
+   "abrev": "Neurofisiología",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "hist",
+   "nombre": "Historia de la Psicología",
+   "abrev": "Historia de la Psic.",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "ppb"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "metod",
+   "nombre": "Metodología de la Investigación",
+   "abrev": "Metodología de la Inv.",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "ppb"
+    },
+    {
+     "id": "est"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "spsm",
+   "nombre": "Salud Pública y Salud Mental",
+   "abrev": "Salud Pública y SM",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "soc"
+    },
+    {
+     "id": "metod"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "grupos",
+   "nombre": "Teoría y Técnica de Grupos",
+   "abrev": "TyT de Grupos",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "soc"
+    },
+    {
+     "id": "freud"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ninez",
+   "nombre": "Psicología del Desarrollo: Niñez",
+   "abrev": "Desarrollo: Niñez",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "apr"
+    },
+    {
+     "id": "freud"
+    }
+   ],
+   "alias": [
+    "psicologia evolutiva ninez"
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "adol",
+   "nombre": "Psicología del Desarrollo: Adolescencia",
+   "abrev": "Desarrollo: Adolescencia",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "apr"
+    },
+    {
+     "id": "freud"
+    }
+   ],
+   "alias": [
+    "psicologia evolutiva adolescencia"
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "psicopato",
+   "nombre": "Psicopatología",
+   "abrev": "Psicopatología",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": true,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "neuro"
+    },
+    {
+     "id": "adol"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "tyt1",
+   "nombre": "Teoría y Técnica de Exploración y Diagnóstico Psicológico, Módulo I",
+   "abrev": "TyT Exploración I",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    },
+    {
+     "id": "metod"
+    }
+   ],
+   "alias": [
+    "psicometricas",
+    "teoria y tecnica de exploracion y diagnostico psicologico modulo i"
+   ],
+   "simultaneas": [
+    "psicopato"
+   ],
+   "correlativasFinal": [
+    {
+     "id": "psicopato",
+     "cond": "final"
+    },
+    {
+     "id": "metod",
+     "cond": "final"
+    }
+   ],
+   "nota": "Se puede cursar simultáneamente con Psicopatología (plan 1985, nota al pie). Para rendir el final hay que tener aprobado el final de Psicopatología (guía estudiantil).",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "tyt2",
+   "nombre": "Teoría y Técnica de Exploración y Diagnóstico Psicológico, Módulo II",
+   "abrev": "TyT Exploración II",
+   "ciclo": "CFG",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    },
+    {
+     "id": "metod"
+    }
+   ],
+   "alias": [
+    "proyectivas",
+    "teoria y tecnica de exploracion y diagnostico psicologico modulo ii"
+   ],
+   "simultaneas": [
+    "psicopato"
+   ],
+   "correlativasFinal": [
+    {
+     "id": "psicopato",
+     "cond": "final"
+    },
+    {
+     "id": "metod",
+     "cond": "final"
+    }
+   ],
+   "nota": "Se puede cursar simultáneamente con Psicopatología (plan 1985, nota al pie). Para rendir el final hay que tener aprobado el final de Psicopatología (guía estudiantil). Ya no exige el Módulo I.",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "idioma1",
+   "nombre": "Requisito Idioma, Módulo I (Inglés o Francés)",
+   "abrev": "Idioma I",
+   "ciclo": "CFG",
+   "tipo": "requisito",
+   "anual": false,
+   "cargaHoraria": 60,
+   "correlativas": [
+    {
+     "id": "ppb",
+     "cond": "final"
+    },
+    {
+     "id": "freud",
+     "cond": "final"
+    }
+   ],
+   "nota": "Para inscribirse hay que tener aprobadas Procesos Psicológicos Básicos y Psicoanálisis: Freud (Res. CD 17/99 y 340/91). No es condición para el Ciclo Profesional (Res. CD 1225/06). Aplica a ingresantes al CBC desde 1997.",
+   "fuente": "Plan 1985, nota al pie; Código UBA"
+  },
+  {
+   "id": "idioma2",
+   "nombre": "Requisito Idioma, Módulo II (Inglés o Francés)",
+   "abrev": "Idioma II",
+   "ciclo": "CFG",
+   "tipo": "requisito",
+   "anual": false,
+   "cargaHoraria": 60,
+   "correlativas": [
+    {
+     "id": "idioma1",
+     "cond": "final"
+    }
+   ],
+   "fuente": "Código UBA"
+  },
+  {
+   "id": "e-ccp",
+   "nombre": "Construcción de los Conceptos Psicoanalíticos",
+   "abrev": "Construcción de los Conceptos Psicoanalíticos",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "freud"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-fen",
+   "nombre": "Psicología Fenomenológica y Existencial",
+   "abrev": "Psicología Fenomenológica y Existencial",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "hist"
+    },
+    {
+     "id": "freud"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-pij",
+   "nombre": "Psicopatología Infanto-Juvenil",
+   "abrev": "Psicopatología Infanto-Juvenil",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-amc",
+   "nombre": "Análisis y Modificación de la Conducta",
+   "abrev": "Análisis y Modificación de la Conducta",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-pei",
+   "nombre": "Psicoanálisis: Escuela Inglesa, Escuela Francesa y Psicología del Yo",
+   "abrev": "Psicoanálisis: Escuela Inglesa, Escuela Francesa y Psicología del Yo",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "freud"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-vej",
+   "nombre": "Psicología de la Tercera Edad y Vejez",
+   "abrev": "Psicología de la Tercera Edad y Vejez",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-ror",
+   "nombre": "Psicodiagnóstico: Rorschach",
+   "abrev": "Psicodiagnóstico: Rorschach",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-psa",
+   "nombre": "Problemas Sociológicos, Antropológicos, Filosóficos y Biología del Comportamiento",
+   "abrev": "Problemas Sociológicos, Antropológicos, Filosóficos y Biología del Comportamiento",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "@CBC"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-lac",
+   "nombre": "Psicoanálisis: Orientación Lacaniana",
+   "abrev": "Psicoanálisis: Orientación Lacaniana",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "freud"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-pol",
+   "nombre": "Psicología Política",
+   "abrev": "Psicología Política",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "soc"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-per",
+   "nombre": "Psicología de la Personalidad",
+   "abrev": "Psicología de la Personalidad",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "ppb"
+    },
+    {
+     "id": "soc"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "e-amb",
+   "nombre": "Psicología Ambiental",
+   "abrev": "Psicología Ambiental",
+   "ciclo": "CFG",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "ppb"
+    },
+    {
+     "id": "soc"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "etica",
+   "nombre": "Ética, Deontología y Derechos Humanos",
+   "abrev": "Ética, Deont. y DDHH",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "hist"
+    },
+    {
+     "id": "soc"
+    }
+   ],
+   "alias": [
+    "etica y derechos humanos"
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "org",
+   "nombre": "Psicología Organizacional e Institucional",
+   "abrev": "Psic. Organizacional",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "alias": [
+    "psicologia institucional"
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "educ",
+   "nombre": "Psicología Educacional",
+   "abrev": "Psic. Educacional",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "trab",
+   "nombre": "Psicología del Trabajo",
+   "abrev": "Psic. del Trabajo",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "clin1",
+   "nombre": "Psicología Clínica y Psicoterapias I",
+   "abrev": "Clínica y Psicoter. I",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    },
+    {
+     "id": "tyt1"
+    },
+    {
+     "id": "tyt2"
+    }
+   ],
+   "alias": [
+    "clinica psicologica y psicoterapias i"
+   ],
+   "nota": "Clínica I y II no son correlativas entre sí (plan 1985, nota al pie).",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "jur",
+   "nombre": "Psicología Jurídica",
+   "abrev": "Psic. Jurídica",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    },
+    {
+     "id": "tyt1"
+    },
+    {
+     "id": "tyt2"
+    }
+   ],
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "clin2",
+   "nombre": "Psicología Clínica y Psicoterapias II",
+   "abrev": "Clínica y Psicoter. II",
+   "ciclo": "CFP",
+   "tipo": "obligatoria",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "psicopato"
+    },
+    {
+     "id": "tyt1"
+    },
+    {
+     "id": "tyt2"
+    }
+   ],
+   "alias": [
+    "clinica psicologica y psicoterapias ii"
+   ],
+   "nota": "Clínica I y II no son correlativas entre sí (plan 1985, nota al pie).",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "pp",
+   "nombre": "Práctica Profesional y de Investigación",
+   "abrev": "Práctica Profesional",
+   "ciclo": "CFP",
+   "tipo": "practica",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "variantes": [
+    {
+     "id": "clinica",
+     "nombre": "Área Clínica",
+     "correlativas": [
+      {
+       "id": "psicopato"
+      },
+      {
+       "id": "tyt1"
+      },
+      {
+       "id": "tyt2"
+      },
+      {
+       "id": "spsm"
+      }
+     ]
+    },
+    {
+     "id": "social",
+     "nombre": "Área Social-Comunitaria",
+     "correlativas": [
+      {
+       "id": "grupos"
+      },
+      {
+       "id": "spsm"
+      }
+     ]
+    },
+    {
+     "id": "educacional",
+     "nombre": "Área Educacional",
+     "correlativas": [
+      {
+       "id": "adol"
+      },
+      {
+       "id": "spsm"
+      }
+     ]
+    },
+    {
+     "id": "justicia",
+     "nombre": "Área Justicia",
+     "correlativas": [
+      {
+       "id": "jur"
+      }
+     ]
+    },
+    {
+     "id": "trabajo",
+     "nombre": "Área Trabajo",
+     "correlativas": [
+      {
+       "id": "trab"
+      }
+     ]
+    },
+    {
+     "id": "investigacion",
+     "nombre": "Práctica de Investigación",
+     "correlativas": [
+      {
+       "id": "spsm"
+      }
+     ]
+    }
+   ],
+   "nota": "Obligatoria. Sus correlativas dependen del área elegida. Promoción con 7 en parciales, trabajo final y coloquio (Res. CD 410/93 y 775/00).",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "pp-extra",
+   "nombre": "Segunda Práctica Profesional (como electiva)",
+   "abrev": "2ª Práctica (electiva)",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "variantes": [
+    {
+     "id": "clinica",
+     "nombre": "Área Clínica",
+     "correlativas": [
+      {
+       "id": "psicopato"
+      },
+      {
+       "id": "tyt1"
+      },
+      {
+       "id": "tyt2"
+      },
+      {
+       "id": "spsm"
+      }
+     ]
+    },
+    {
+     "id": "social",
+     "nombre": "Área Social-Comunitaria",
+     "correlativas": [
+      {
+       "id": "grupos"
+      },
+      {
+       "id": "spsm"
+      }
+     ]
+    },
+    {
+     "id": "educacional",
+     "nombre": "Área Educacional",
+     "correlativas": [
+      {
+       "id": "adol"
+      },
+      {
+       "id": "spsm"
+      }
+     ]
+    },
+    {
+     "id": "justicia",
+     "nombre": "Área Justicia",
+     "correlativas": [
+      {
+       "id": "jur"
+      }
+     ]
+    },
+    {
+     "id": "trabajo",
+     "nombre": "Área Trabajo",
+     "correlativas": [
+      {
+       "id": "trab"
+      }
+     ]
+    },
+    {
+     "id": "investigacion",
+     "nombre": "Práctica de Investigación",
+     "correlativas": [
+      {
+       "id": "spsm"
+      }
+     ]
+    }
+   ],
+   "nota": "Dentro de las 3 electivas del Ciclo Profesional se puede hacer otra Práctica Profesional y de Investigación (plan 1985, nota al pie).",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-sistemica",
+   "nombre": "Teoría y Técnica de la Clínica Sistémica",
+   "abrev": "Teoría y Técnica de la Clínica Sistémica",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-psicoanalitica",
+   "nombre": "Clínica Psicoanalítica",
+   "abrev": "Clínica Psicoanalítica",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-psicoterapias-grupos",
+   "nombre": "Clínica y Psicoterapias de Grupos",
+   "abrev": "Clínica y Psicoterapias de Grupos",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-cognitivo-comportamental",
+   "nombre": "Teoría y Técnica de la Clínica Cognitivo-Comportamental",
+   "abrev": "Teoría y Técnica de la Clínica Cognitivo-Comportamental",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-psicofarmacologia",
+   "nombre": "Psicofarmacología",
+   "abrev": "Psicofarmacología",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-diagnostico-abordaje-crisis",
+   "nombre": "Diagnóstico y Abordaje de las Crisis Infanto-Juveniles",
+   "abrev": "Diagnóstico y Abordaje de las Crisis Infanto-Juveniles",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-metodologia-psicoanalitica",
+   "nombre": "Metodología Psicoanalítica",
+   "abrev": "Metodología Psicoanalítica",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-ninos-adolescentes",
+   "nombre": "Clínica de Niños y Adolescentes",
+   "abrev": "Clínica de Niños y Adolescentes",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-fisiopatologia-enfermedades-psicosomaticas",
+   "nombre": "Fisiopatología y Enfermedades Psicosomáticas",
+   "abrev": "Fisiopatología y Enfermedades Psicosomáticas",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-neuropsicologia",
+   "nombre": "Neuropsicología",
+   "abrev": "Neuropsicología",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "neuro"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-toxicomanias-alcoholismo",
+   "nombre": "Clínica de las Toxicomanías y el Alcoholismo",
+   "abrev": "Clínica de las Toxicomanías y el Alcoholismo",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-sintomas-actuales-lo",
+   "nombre": "Síntomas Actuales de lo Femenino",
+   "abrev": "Síntomas Actuales de lo Femenino",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-discapacidad-problemas-desarrollo",
+   "nombre": "Clínica de la Discapacidad y Problemas en el Desarrollo Infantil",
+   "abrev": "Clínica de la Discapacidad y Problemas en el Desarrollo Infantil",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-usos-sintoma",
+   "nombre": "Usos del Síntoma",
+   "abrev": "Usos del Síntoma",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-diversidad-sexual-genero",
+   "nombre": "Diversidad Sexual, Género y Psicoanálisis",
+   "abrev": "Diversidad Sexual, Género y Psicoanálisis",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-autismo-psicosis-infancia",
+   "nombre": "Clínica del Autismo y la Psicosis en la Infancia",
+   "abrev": "Clínica del Autismo y la Psicosis en la Infancia",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-anorexias-bulimias-obesidad",
+   "nombre": "Clínica de las Anorexias, las Bulimias y la Obesidad",
+   "abrev": "Clínica de las Anorexias, las Bulimias y la Obesidad",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "clinica",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-orientacion-vocacional-ocupacional",
+   "nombre": "Orientación Vocacional y Ocupacional",
+   "abrev": "Orientación Vocacional y Ocupacional",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "educacional",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-discapacidad",
+   "nombre": "Psicología de la Discapacidad",
+   "abrev": "Psicología de la Discapacidad",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "educacional",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-psicopedagogia",
+   "nombre": "Psicopedagogía Clínica",
+   "abrev": "Psicopedagogía Clínica",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "educacional",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-informatica-educacion-sociedad",
+   "nombre": "Informática, Educación y Sociedad",
+   "abrev": "Informática, Educación y Sociedad",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "educacional",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-contextos-educacion-identidad",
+   "nombre": "Contextos, Educación e Identidad",
+   "abrev": "Contextos, Educación e Identidad",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "educ"
+    }
+   ],
+   "area": "educacional",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-delito-delincuente",
+   "nombre": "Psicología del Delito y del Delincuente",
+   "abrev": "Psicología del Delito y del Delincuente",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-intervenciones-psicologico-forenses",
+   "nombre": "Intervenciones Psicológico-Forenses en Disfunciones y Patologías Familiares",
+   "abrev": "Intervenciones Psicológico-Forenses en Disfunciones y Patologías Familiares",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-tecnicas-psicologicas-ambito",
+   "nombre": "Técnicas Psicológicas en el Ámbito Jurídico",
+   "abrev": "Técnicas Psicológicas en el Ámbito Jurídico",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-ninos-adolescentes-conflicto",
+   "nombre": "Niños y Adolescentes en Conflicto con la Ley Penal",
+   "abrev": "Niños y Adolescentes en Conflicto con la Ley Penal",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-victimologia",
+   "nombre": "Victimología",
+   "abrev": "Victimología",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-criminologia",
+   "nombre": "Criminología",
+   "abrev": "Criminología",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-psicodiagnostico-rorschach-ambito",
+   "nombre": "Psicodiagnóstico Rorschach en el Ámbito Judicial",
+   "abrev": "Psicodiagnóstico Rorschach en el Ámbito Judicial",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "jur"
+    }
+   ],
+   "area": "justicia",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-estrategias-intervencion-comunitaria",
+   "nombre": "Estrategias de Intervención Comunitaria",
+   "abrev": "Estrategias de Intervención Comunitaria",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-epidemiologia",
+   "nombre": "Epidemiología",
+   "abrev": "Epidemiología",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-aplicada-deporte",
+   "nombre": "Psicología Aplicada al Deporte",
+   "abrev": "Psicología Aplicada al Deporte",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-tecnicas-grupales-comunitaria",
+   "nombre": "Técnicas Grupales en Psicología Comunitaria",
+   "abrev": "Técnicas Grupales en Psicología Comunitaria",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-preventiva",
+   "nombre": "Psicología Preventiva",
+   "abrev": "Psicología Preventiva",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-introduccion-estudios-genero",
+   "nombre": "Introducción a los Estudios de Género",
+   "abrev": "Introducción a los Estudios de Género",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-rol-psicologo-equipo",
+   "nombre": "El Rol del Psicólogo en el Equipo Interdisciplinario de Salud",
+   "abrev": "El Rol del Psicólogo en el Equipo Interdisciplinario de Salud",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "adol"
+    },
+    {
+     "id": "grupos"
+    },
+    {
+     "id": "spsm"
+    }
+   ],
+   "area": "social",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-capacitacion-desarrollo-organizaciones",
+   "nombre": "Capacitación y Desarrollo en las Organizaciones",
+   "abrev": "Capacitación y Desarrollo en las Organizaciones",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "trab"
+    }
+   ],
+   "area": "trabajo",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-seleccion-incorporacion-personal",
+   "nombre": "Selección e Incorporación de Personal",
+   "abrev": "Selección e Incorporación de Personal",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "trab"
+    },
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "trabajo",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-aplicada-organizaciones",
+   "nombre": "Psicología Aplicada a las Organizaciones",
+   "abrev": "Psicología Aplicada a las Organizaciones",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "trab"
+    },
+    {
+     "id": "tyt2"
+    }
+   ],
+   "area": "trabajo",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-introduccion-administracion-personal",
+   "nombre": "Introducción a la Administración de Personal",
+   "abrev": "Introducción a la Administración de Personal",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "trab"
+    }
+   ],
+   "area": "trabajo",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "ep-estrategias-investigacion-mercado",
+   "nombre": "Estrategias de Investigación de Mercado",
+   "abrev": "Estrategias de Investigación de Mercado",
+   "ciclo": "CFP",
+   "tipo": "electiva",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [
+    {
+     "id": "trab"
+    }
+   ],
+   "area": "trabajo",
+   "fuente": "Código UBA, Libro XIV, Tít. 3"
+  },
+  {
+   "id": "tesis",
+   "nombre": "Tesis de Licenciatura",
+   "abrev": "Tesis",
+   "ciclo": "CFP",
+   "tipo": "tesis",
+   "anual": false,
+   "cargaHoraria": null,
+   "correlativas": [],
+   "requiereTodo": true,
+   "nota": "Solo para ingresantes al CBC desde 2011 (Res. CS 6768/13). Requiere todas las materias aprobadas; se presenta hasta 2 años después del último examen.",
+   "fuente": "Plan 1985, nota al pie; Res. CS 6001/12 y 6768/13"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "PsicoAvance · Psicología UBA",
+  "short_name": "PsicoAvance",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f3f4",
+  "theme_color": "#8a1a5b",
+  "lang": "es-AR",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

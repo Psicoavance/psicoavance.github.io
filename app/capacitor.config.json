@@ -1,0 +1,6 @@
+{
+  "appId": "ar.psicoavance.app",
+  "appName": "PsicoAvance",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}

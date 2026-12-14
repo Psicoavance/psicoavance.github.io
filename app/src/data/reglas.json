@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "descripcion": "Parámetros del régimen académico. Cada regla cita su fuente. Si cambia la normativa, se edita acá sin tocar el código.",
+  "correlatividad": {
+    "paraCursar": "regular",
+    "paraRendirFinal": "final",
+    "fuente": "Confirmado por Tomás (13/12/2026): para cursar alcanza con las correlativas regularizadas; para rendir el final, los finales de las correlativas aprobados."
+  },
+  "regularidad": {
+    "vigenciaMeses": 24,
+    "mesasMaximas": 7,
+    "fuente": "Res. 22/78; preguntas frecuentes psi.uba.ar: 'Vence al cumplirse dos años de haberla regularizado'."
+  },
+  "inscripcion": {
+    "maxMaterias": 4,
+    "maxMateriasAvanzado": 5,
+    "umbralAvanzado": 23,
+    "cuentanFinalesAdeudados": true,
+    "anualNoCuentaEn2C": true,
+    "maxInscripcionesPorMateria": 3,
+    "fuente": "Res. CD 477/01 art. 1 y 2; Res. CD 120/02; Res. CD 423/01 (cuarta vez)."
+  },
+  "permanencia": {
+    "maxAplazosPorcentaje": 33,
+    "maxAplazos": 11,
+    "minAprobadasCada2Anios": 2,
+    "plazoMaximoAnios": 10,
+    "fuente": "Res. CS 1648/91; Res. CD 609/99."
+  },
+  "notas": {
+    "aprobacion": 4,
+    "promocion": 7,
+    "escala": [0, 10],
+    "fuente": "Res. CD 171/85, 332/92, 470/00."
+  },
+  "electivas": {
+    "desde2001": { "CFG": 2, "CFP": 3 },
+    "antes2001": { "total": 6 },
+    "fuente": "Plan 1985, nota al pie; Res. CD 410/93 y 775/00."
+  },
+  "idioma": { "aplicaDesdeIngreso": 1997, "fuente": "Res. CS 5537/97; Res. CD 17/99." },
+  "tesis": { "aplicaDesdeIngreso": 2011, "plazoMesesTrasUltimoFinal": 24, "fuente": "Res. CS 6768/13." }
+}

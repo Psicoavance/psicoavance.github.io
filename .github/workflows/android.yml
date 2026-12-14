@@ -1,0 +1,60 @@
+name: App Android (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Compilar la app web
+        run: npm run build
+      - name: Proyecto Android (Capacitor)
+        run: |
+          npx cap add android
+          npx --yes @capacitor/assets@3 generate --android \
+            --iconBackgroundColor '#8a1a5b' --iconBackgroundColorDark '#8a1a5b' \
+            --splashBackgroundColor '#8a1a5b' --splashBackgroundColorDark '#8a1a5b' || echo "Sin íconos personalizados"
+          npx cap sync android
+      - name: Versión
+        run: |
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+      - name: Compilar APK
+        working-directory: app/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk PsicoAvance.apk
+          gh release view app-android >/dev/null 2>&1 || gh release create app-android --title "PsicoAvance para Android" --notes "APK de prueba. Descargalo desde el celular e instalalo (hay que permitir instalar apps de este origen)."
+          gh release upload app-android PsicoAvance.apk --clobber
+          gh release edit app-android --notes "APK de prueba, versión 1.0.${{ github.run_number }} ($(date -u +%F)). Descargalo desde el celular e instalalo (hay que permitir instalar apps de este origen)."
