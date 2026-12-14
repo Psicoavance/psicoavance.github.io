@@ -48,6 +48,24 @@ jobs:
             --iconBackgroundColor '#8a1a5b' --iconBackgroundColorDark '#8a1a5b' \
             --splashBackgroundColor '#8a1a5b' --splashBackgroundColorDark '#8a1a5b' || echo "Sin íconos personalizados"
           npx cap sync android
+      - name: Abrir la app desde el link de ingreso (psicoavance://ingreso)
+        run: |
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          filtro = '''
+                      <intent-filter>
+                          <action android:name="android.intent.action.VIEW" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <category android:name="android.intent.category.BROWSABLE" />
+                          <data android:scheme="psicoavance" android:host="ingreso" />
+                      </intent-filter>
+          '''
+          i = s.index('</activity>')
+          s = s[:i] + filtro + s[i:]
+          open(p, 'w').write(s)
+          PY
+          grep -n "psicoavance" android/app/src/main/AndroidManifest.xml
       - name: Versión
         run: |
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle

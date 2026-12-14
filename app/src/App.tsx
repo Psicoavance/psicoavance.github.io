@@ -1,7 +1,8 @@
+import { Capacitor } from '@capacitor/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tipoAlmacenamiento } from './storage/db';
 import {
-  cargarAlumnoEjemplo, exportarJSON, getEstado, sincronizarAgenda, sincronizarNube, importarJSON, iniciar, motor, reemplazarProgreso, setAgenda, setPerfil, useEstado,
+  cargarAlumnoEjemplo, exportarJSON, getEstado, ingresarConLinkDelCorreo, sincronizarAgenda, sincronizarNube, importarJSON, iniciar, motor, reemplazarProgreso, setAgenda, setPerfil, useEstado,
 } from './state';
 import { BotonConfirmar, descargar, Icono, UICtx, type Solapa } from './ui/comun';
 import { ImportarDialog } from './ui/components/ImportarDialog';
@@ -30,13 +31,32 @@ const SOLAPAS: [Solapa, string, string][] = [
 export default function App() {
   const est = useEstado();
   const [unirse, setUnirse] = useState<string | null>(() => (location.hash.startsWith('#unirse=') ? location.hash.slice(1) : null));
-  const [solapa, setSolapa] = useState<Solapa>(() => (unirse ? 'calendario' : (location.hash.slice(1) as Solapa) || 'avance'));
+  // Link de ingreso del correo (#access_token=… o #error=…): se procesa después de cargar los datos.
+  const [linkIngreso] = useState(() => (/access_token=|error_description=/.test(location.hash) ? location.href : null));
+  const [avisoIngreso, setAvisoIngreso] = useState<string | null>(null);
+  const [solapa, setSolapa] = useState<Solapa>(() => (unirse ? 'calendario' : linkIngreso ? 'avance' : (location.hash.slice(1) as Solapa) || 'avance'));
   const [materia, setMateria] = useState<string | null>(null);
   const [datos, setDatos] = useState(false);
   const [importar, setImportar] = useState(false);
   const abrirImportar = useCallback(() => { setDatos(false); setImportar(true); }, []);
 
-  useEffect(() => { void iniciar().then(() => { avisarDelSistema(); void sincronizarAgenda(); void sincronizarNube(); }); }, []);
+  useEffect(() => {
+    void iniciar().then(async () => {
+      avisarDelSistema(); void sincronizarAgenda();
+      if (linkIngreso) setAvisoIngreso(await ingresarConLinkDelCorreo(linkIngreso));
+      else void sincronizarNube();
+    });
+    // En la app de celular, el link del correo abre psicoavance://ingreso#access_token=…
+    if (!Capacitor.isNativePlatform()) return;
+    let quitar: (() => void) | undefined;
+    void import('@capacitor/app').then(async ({ App: Nativa }) => {
+      const h = await Nativa.addListener('appUrlOpen', async ({ url }) => { const m = await ingresarConLinkDelCorreo(url); if (m) setAvisoIngreso(m); });
+      quitar = () => void h.remove();
+      const inicio = await Nativa.getLaunchUrl();
+      if (inicio?.url) { const m = await ingresarConLinkDelCorreo(inicio.url); if (m) setAvisoIngreso(m); }
+    });
+    return () => quitar?.();
+  }, [linkIngreso]);
   useEffect(() => {
     // Agenda compartida: al volver a la app y cada minuto mientras está abierta.
     const alVolver = () => { if (document.visibilityState === 'visible') { void sincronizarAgenda(); void sincronizarNube(); } };
@@ -76,6 +96,7 @@ export default function App() {
           <button onClick={() => setDatos(true)} aria-label="Mis datos"><Icono n="ajustes" size={20} /></button>
         </header>
         <main className="principal">
+          {avisoIngreso && <div className="aviso info" style={{ marginBottom: 14 }}><Icono n="info" /><span className="espacio">{avisoIngreso}</span><button className="btn chico" onClick={() => setAvisoIngreso(null)}>OK</button></div>}
           {!est.listo ? <div className="vacio">Cargando…</div> : (
             <>
               {solapa === 'mapa' && <MapaTab />}

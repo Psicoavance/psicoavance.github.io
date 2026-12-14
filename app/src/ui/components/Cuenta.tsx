@@ -36,17 +36,17 @@ export function CuentaPanel() {
   return (
     <section>
       <h3 style={{ marginTop: 16 }}>Cuenta (opcional)</h3>
-      <p className="chico tenue" style={{ marginTop: 4 }}>Ingresá con tu correo para tener tu avance y tu agenda en el celular y en la compu. Te mandamos un código, sin contraseña.</p>
+      <p className="chico tenue" style={{ marginTop: 4 }}>Ingresá con tu correo para tener tu avance y tu agenda en el celular y en la compu. Te mandamos un link para entrar, sin contraseña.</p>
       {paso === 'email' ? (
-        <form className="fila" onSubmit={(e) => { e.preventDefault(); if (emailOk) void correr(async () => { await pedirCodigo(email); setPaso('codigo'); setMsg({ ok: true, t: `Te mandamos un código a ${email.trim()}. Revisá también spam.` }); }); }}>
+        <form className="fila" onSubmit={(e) => { e.preventDefault(); if (emailOk) void correr(async () => { await pedirCodigo(email); setPaso('codigo'); setMsg({ ok: true, t: `Te mandamos un correo a ${email.trim()} (revisá también spam). Abrí el link “Log In” desde este mismo dispositivo y entrás solo.` }); }); }}>
           <input className="entrada espacio" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" style={{ fontSize: 16 }} />
-          <button className="btn primario" disabled={!emailOk || ocupado}>{ocupado ? 'Enviando…' : 'Enviarme un código'}</button>
+          <button className="btn primario" disabled={!emailOk || ocupado}>{ocupado ? 'Enviando…' : 'Enviarme el link'}</button>
         </form>
       ) : (
         <form className="fila" onSubmit={(e) => { e.preventDefault(); void correr(async () => { await ingresarConCodigo(email, codigo); setMsg({ ok: true, t: '¡Listo! Ya ingresaste.' }); }); }}>
-          <input className="entrada" inputMode="numeric" autoComplete="one-time-code" value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Código" maxLength={10} style={{ fontSize: 16, width: 140, letterSpacing: 2 }} autoFocus />
+          <input className="entrada" inputMode="numeric" autoComplete="one-time-code" value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="¿Te llegó un código?" maxLength={10} style={{ fontSize: 16, width: 190 }} />
           <button className="btn primario" disabled={codigo.replace(/\D/g, '').length < 6 || ocupado}>{ocupado ? 'Verificando…' : 'Ingresar'}</button>
-          <button type="button" className="btn-texto chico" onClick={() => { setPaso('email'); setCodigo(''); setMsg(null); }}>Cambiar correo</button>
+          <button type="button" className="btn-texto chico" onClick={() => { setPaso('email'); setCodigo(''); setMsg(null); }}>Cambiar correo o reenviar</button>
         </form>
       )}
       {msg && <p className={`aviso ${msg.ok ? 'info' : 'mal'} chico`} style={{ marginTop: 8 }}>{msg.t}</p>}

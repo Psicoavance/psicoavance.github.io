@@ -11,22 +11,43 @@ export function getCliente(): Promise<SupabaseClient> {
   if (!SERVIDOR_AGENDA) return Promise.reject(new Error('No hay servidor configurado.'));
   const { url, clave } = SERVIDOR_AGENDA;
   cliente ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'psicoavance-sesion' } }));
+    createClient(url, clave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'implicit', storageKey: 'psicoavance-sesion' } }));
   return cliente;
 }
 
 function traducir(e: { message?: string; status?: number } | null): Error {
   const m = e?.message ?? 'Error desconocido';
   if (/rate limit|too many/i.test(m)) return new Error('Se pidieron demasiados códigos. Esperá unos minutos y probá de nuevo.');
-  if (/expired|invalid/i.test(m)) return new Error('El código no es válido o venció. Pedí uno nuevo.');
+  if (/expired|invalid/i.test(m)) return new Error('El link o el código no es válido o ya venció. Pedí uno nuevo desde Mis datos › Cuenta.');
   if (/fetch|network/i.test(m)) return new Error('Sin conexión. Probá de nuevo cuando tengas internet.');
   return new Error(m);
 }
 
-export async function enviarCodigo(email: string): Promise<void> {
+/** Adónde vuelve el link del correo: la app instalada (APK) o la versión web. */
+export const URL_WEB = 'https://luzzitomas9-svg.github.io/horarios-psico/';
+export const URL_APP = 'psicoavance://ingreso';
+
+export async function enviarCodigo(email: string, nativa = false): Promise<void> {
   const sb = await getCliente();
-  const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
+  const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo: nativa ? URL_APP : URL_WEB } });
   if (error) throw traducir(error);
+}
+
+/** Lee lo que trae el link del correo (#access_token=…&refresh_token=… o #error=…). */
+export function datosDelLink(url: string): { access_token: string; refresh_token: string } | { error: string } | null {
+  const i = url.indexOf('#');
+  const q = new URLSearchParams(i >= 0 ? url.slice(i + 1) : url.split('?')[1] ?? '');
+  if (q.get('access_token') && q.get('refresh_token')) return { access_token: q.get('access_token')!, refresh_token: q.get('refresh_token')! };
+  const err = q.get('error_description') || q.get('error');
+  if (err) return { error: /expired|invalid/i.test(err) ? 'El link venció o ya se usó. Pedí uno nuevo desde Mis datos › Cuenta.' : err.replace(/\+/g, ' ') };
+  return null;
+}
+
+export async function ingresarConLink(t: { access_token: string; refresh_token: string }): Promise<string> {
+  const sb = await getCliente();
+  const { data, error } = await sb.auth.setSession(t);
+  if (error || !data.user) throw traducir(error);
+  return data.user.email ?? '';
 }
 
 export async function verificarCodigo(email: string, codigo: string): Promise<string> {

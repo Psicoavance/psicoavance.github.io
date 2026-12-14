@@ -508,7 +508,26 @@ export function sincronizarNube(): Promise<void> {
 
 export async function pedirCodigo(email: string) {
   const nube = await import('./nube/cuenta');
-  await nube.enviarCodigo(email);
+  const { Capacitor } = await import('@capacitor/core');
+  await nube.enviarCodigo(email, Capacitor.isNativePlatform());
+}
+
+/** Completa el ingreso cuando se abre el link del correo (en la web o en la app). Devuelve un mensaje para mostrar. */
+export async function ingresarConLinkDelCorreo(url: string): Promise<string | null> {
+  const nube = await import('./nube/cuenta');
+  const d = nube.datosDelLink(url);
+  if (!d) return null;
+  if ('error' in d) { setCuenta({ errorNube: d.error }); return d.error; }
+  try {
+    const email = await nube.ingresarConLink(d);
+    const u = await nube.usuarioActual();
+    setCuenta({ usuario: u?.id ?? null, email: u?.email ?? email, errorNube: null });
+    await sincronizarNube();
+    return `Ingresaste como ${u?.email ?? email}.`;
+  } catch (e) {
+    setCuenta({ errorNube: (e as Error).message });
+    return (e as Error).message;
+  }
 }
 
 export async function ingresarConCodigo(email: string, codigo: string) {
