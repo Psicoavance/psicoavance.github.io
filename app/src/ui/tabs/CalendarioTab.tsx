@@ -9,7 +9,7 @@ import {
 import { BotonConfirmar, haceCuanto, Icono } from '../comun';
 
 /** Dirección pública de la app: el link de invitación abre ahí (en la PC o en el celular, aunque no tengan el APK). */
-const URL_WEB = 'https://luzzitomas9-svg.github.io/horarios-psico/';
+import { URL_WEB } from '../../sitio';
 
 const DIAS_SEMANA = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];

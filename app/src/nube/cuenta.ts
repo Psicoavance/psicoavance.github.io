@@ -24,7 +24,8 @@ function traducir(e: { message?: string; status?: number } | null): Error {
 }
 
 /** Adónde vuelve el link del correo: la app instalada (APK) o la versión web. */
-export const URL_WEB = 'https://luzzitomas9-svg.github.io/horarios-psico/';
+export { URL_WEB } from '../sitio';
+import { URL_WEB } from '../sitio';
 export const URL_APP = 'psicoavance://ingreso';
 
 export async function enviarCodigo(email: string, nativa = false): Promise<void> {

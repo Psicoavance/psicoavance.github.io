@@ -3,7 +3,7 @@ import { datosDelLink } from '../src/nube/cuenta';
 
 describe('link de ingreso del correo', () => {
   it('lee los tokens en la web y en la app', () => {
-    expect(datosDelLink('https://luzzitomas9-svg.github.io/horarios-psico/#access_token=aaa&expires_in=3600&refresh_token=bbb&token_type=bearer&type=magiclink'))
+    expect(datosDelLink('https://psicoavance.github.io/#access_token=aaa&expires_in=3600&refresh_token=bbb&token_type=bearer&type=magiclink'))
       .toEqual({ access_token: 'aaa', refresh_token: 'bbb' });
     expect(datosDelLink('psicoavance://ingreso#access_token=x1&refresh_token=y2')).toEqual({ access_token: 'x1', refresh_token: 'y2' });
   });

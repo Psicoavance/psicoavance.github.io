@@ -41,6 +41,7 @@ export interface EstadoHorarios {
 }
 
 import { SERVIDOR_AGENDA } from './agenda/servidor';
+import { URLS_HORARIOS_VIEJAS } from './sitio';
 import { sincronizable, subir, traer } from './agenda/sync';
 import { AGENDA_VACIA, codificar, hoyLocal, decodificar, fusionar, nuevoId, PROPIA, type Agenda, type Evento, type Grupo } from './agenda/agenda';
 
@@ -121,6 +122,7 @@ export async function iniciar() {
     agenda: { ...AGENDA_VACIA, ...(agenda ?? {}) },
     cuenta: { ...estado.cuenta, ...(cuenta ?? {}), errorNube: null },
   });
+  if (URLS_HORARIOS_VIEJAS.includes(estado.config.urlHorarios)) setConfig({ urlHorarios: URL_OFICIAL });
   if (estado.config.urlHorarios === URL_DEMO && !estado.config.fuenteManual) {
     // Versiones anteriores arrancaban con datos de ejemplo: se pasa a la fuente oficial.
     cambiarFuente(URL_OFICIAL, 'auto', false);

@@ -4,7 +4,7 @@ import type { Formato, HorariosData } from './tipos';
 
 export const URL_DEMO = 'demo:horarios';
 /** Horarios reales: los publica una vez por día el repo horarios-psico (GitHub Actions). */
-export const URL_OFICIAL = 'https://raw.githubusercontent.com/luzzitomas9-svg/horarios-psico/main/docs/horarios.json';
+export { URL_HORARIOS as URL_OFICIAL } from '../sitio';
 
 export interface ResultadoDescarga {
   datos: HorariosData;

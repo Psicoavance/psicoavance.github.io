@@ -1,6 +1,6 @@
 # PsicoAvance · horarios y app
 
-La app (PWA) está publicada en `docs/` (GitHub Pages): `https://luzzitomas9-svg.github.io/horarios-psico/`.
+La app (PWA) está publicada en `docs/` (GitHub Pages): `https://psicoavance.github.io/`.
 Se genera desde el código de la app (`npm run build`, carpeta `dist/`). `agenda-supabase.sql` crea la base de la agenda compartida.
 
 ## Horarios Psicología UBA → JSON
@@ -10,7 +10,7 @@ y si cambió algo que importa (día, hora, aula, docente, observaciones, comisio
 publica una versión nueva en `docs/horarios.json` con `version` y la lista de `cambios`.
 
 La app de avance académico lee ese archivo desde GitHub Pages:
-`https://<usuario>.github.io/horarios-psico/horarios.json`
+`https://psicoavance.github.io/horarios.json`
 
 - Corre una vez por día (GitHub Actions, `.github/workflows/horarios.yml`) y se puede lanzar a mano.
 - Pausa de 2 s entre pedidos y User-Agent identificable. El `robots.txt` del sitio pide no rastrear `/Psi/`:
