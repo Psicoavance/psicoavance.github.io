@@ -182,7 +182,7 @@ function MisDatos({ onCerrar, onImportar }: { onCerrar: () => void; onImportar: 
         <ul className="chico" style={{ paddingLeft: 18 }}>
           {motor.plan.fuentes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.nombre}</a></li>)}
         </ul>
-        <p className="chico tenue" style={{ marginBottom: 0 }}>App no oficial, hecha por estudiantes. Verificá siempre con la Facultad.</p>
+        <p className="chico tenue" style={{ marginBottom: 0 }}>App no oficial, hecha por estudiantes. Verificá siempre con la Facultad. <a href="https://psicoavance.github.io/privacidad.html" target="_blank" rel="noreferrer">Política de privacidad</a></p>
       </div>
     </div>
   );
