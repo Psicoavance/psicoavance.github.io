@@ -6,7 +6,7 @@ import {
 } from './state';
 import { BotonConfirmar, descargar, Icono, UICtx, type Solapa } from './ui/comun';
 import { ImportarDialog } from './ui/components/ImportarDialog';
-import { CuentaPanel } from './ui/components/Cuenta';
+import { CuentaPanel, PantallaIngreso, requiereIngreso } from './ui/components/Cuenta';
 import { MateriaDetalle } from './ui/components/MateriaDetalle';
 import { AvanceTab } from './ui/tabs/AvanceTab';
 import { CarreraTab } from './ui/tabs/CarreraTab';
@@ -34,6 +34,7 @@ export default function App() {
   // Link de ingreso del correo (#access_token=… o #error=…): se procesa después de cargar los datos.
   const [linkIngreso] = useState(() => (/access_token=|error_description=/.test(location.hash) ? location.href : null));
   const [avisoIngreso, setAvisoIngreso] = useState<string | null>(null);
+  const [ingresando, setIngresando] = useState(!!linkIngreso);
   const [solapa, setSolapa] = useState<Solapa>(() => (unirse ? 'calendario' : linkIngreso ? 'avance' : (location.hash.slice(1) as Solapa) || 'avance'));
   const [materia, setMateria] = useState<string | null>(null);
   const [datos, setDatos] = useState(false);
@@ -43,7 +44,7 @@ export default function App() {
   useEffect(() => {
     void iniciar().then(async () => {
       avisarDelSistema(); void sincronizarAgenda();
-      if (linkIngreso) setAvisoIngreso(await ingresarConLinkDelCorreo(linkIngreso));
+      if (linkIngreso) { setAvisoIngreso(await ingresarConLinkDelCorreo(linkIngreso)); setIngresando(false); }
       else void sincronizarNube();
     });
     // En la app de celular, el link del correo abre psicoavance://ingreso#access_token=…
@@ -52,7 +53,8 @@ export default function App() {
     void import('@capacitor/app').then(async ({ App: Nativa }) => {
       const h = await Nativa.addListener('appUrlOpen', async ({ url }) => {
         void import('@capacitor/browser').then(({ Browser }) => Browser.close()).catch(() => {});
-        const m = await ingresarConLinkDelCorreo(url); if (m) setAvisoIngreso(m);
+        setIngresando(true);
+        const m = await ingresarConLinkDelCorreo(url); setIngresando(false); if (m) setAvisoIngreso(m);
       });
       quitar = () => void h.remove();
       const inicio = await Nativa.getLaunchUrl();
@@ -74,6 +76,8 @@ export default function App() {
   const aviso = !!est.horarios.pendiente;
   const urgentes = proximos(est.agenda, hoyLocal(), 3).length;
   const badge = (s: Solapa) => (s === 'horarios' && aviso ? '1' : s === 'calendario' && urgentes ? String(urgentes) : null);
+
+  if (est.listo && requiereIngreso() && !est.cuenta.usuario) return <PantallaIngreso ingresando={ingresando} />;
 
   return (
     <UICtx.Provider value={{ abrirMateria, irA, abrirImportar }}>

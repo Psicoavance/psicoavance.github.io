@@ -9,7 +9,7 @@ describe('link de ingreso del correo', () => {
   });
   it('traduce el link vencido y ignora otras direcciones', () => {
     expect(datosDelLink('https://x/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired'))
-      .toEqual({ error: 'El link venció o ya se usó. Pedí uno nuevo desde Mis datos › Cuenta.' });
+      .toEqual({ error: 'El link venció o ya se usó. Pedí uno nuevo.' });
     expect(datosDelLink('https://x/#calendario')).toBeNull();
   });
 });

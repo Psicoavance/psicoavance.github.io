@@ -298,3 +298,12 @@ textarea.entrada { border: 1px solid var(--linea); border-radius: 8px; padding: 
 .grilla > .panel + .panel { margin-top: 0; }
 .btn-google { background: #fff; border-color: #dadce0; color: #3c4043; font-weight: 600; gap: 10px; padding: 9px 16px; }
 .btn-google svg { width: 18px; height: 18px; }
+
+/* ---------- Pantalla de ingreso ---------- */
+.ingreso { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: linear-gradient(160deg, #8a1a5b 0%, #6a1145 100%); }
+.tarjeta-ingreso { background: #fff; border-radius: 18px; padding: 28px 24px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.tarjeta-ingreso h1 { font-size: 1.5rem; margin: 18px 0 6px; }
+.tarjeta-ingreso .btn-google { width: 100%; justify-content: center; min-height: 46px; font-size: 1rem; margin-top: 14px; }
+.logo-ingreso { font-size: 1.6rem; color: var(--marca); font-weight: 400; }
+.logo-ingreso b { font-weight: 800; }
+.sub-ingreso { margin: 2px 0 0; color: var(--tenue); font-size: .85rem; }
